@@ -6,182 +6,389 @@
 <title>МИФ апталығы</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:white;
+ background:linear-gradient(135deg,#020b35,#10145c,#32105c);
+ min-height:100vh;
 }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #020b35;
-    color: white;
-    min-height: 100vh;
+header{
+ text-align:center;
+ padding:22px 10px;
+ color:#ffdb72;
+ font-size:30px;
+ font-weight:bold;
+ text-shadow:0 0 15px #168bff;
 }
-
-.hero {
-    min-height: 100vh;
-    background:
-    linear-gradient(rgba(0,10,45,.15),rgba(0,5,35,.65)),
-    url("1D017C86-506B-44DB-8AE7-E63C5B46C4B4.png") center center / cover no-repeat;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 25px;
-    text-align: center;
+.panel{
+ width:min(94%,650px);
+ margin:25px auto;
+ padding:25px;
+ border:2px solid #ffcf55;
+ border-radius:22px;
+ background:#091b59;
+ box-shadow:0 0 25px #087dff;
+ text-align:center;
 }
-
-.menu {
-    width: min(100%, 440px);
-    display: grid;
-    gap: 14px;
+button{
+ padding:14px;
+ border-radius:14px;
+ border:2px solid #ffcf55;
+ background:linear-gradient(90deg,#123ca3,#071c66);
+ color:white;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:6px;
 }
-
-button {
-    padding: 17px;
-    border-radius: 35px;
-    border: 2px solid #ffcf55;
-    background: linear-gradient(90deg,#071c66,#123ca3);
-    color: white;
-    font-size: 19px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 0 15px #168bff;
-    transition: .25s;
+button:hover{background:#d99e19;color:#06154d}
+input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border-radius:10px;
+ border:2px solid #e8bd46;
+ font-size:17px;
 }
-
-button:hover {
-    transform: scale(1.04);
-    background: linear-gradient(90deg,#b87900,#ffd45b);
-    color: #071c66;
+.gold{background:linear-gradient(90deg,#e9a900,#ffe58a);color:#06154d}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ margin:10px 0;
 }
-
-.gold {
-    background: linear-gradient(90deg,#e9a900,#ffe58a);
-    color: #06154d;
+.correct{background:#087c42!important}
+.wrong{background:#a51c32!important}
+.hidden{display:none}
+.timer{
+ font-size:28px;
+ color:#ffdb72;
+ font-weight:bold;
 }
-
-#screen {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #020b35;
-    padding: 25px;
-    overflow-y: auto;
-    text-align: center;
+.score{
+ color:#ffdb72;
+ font-size:20px;
 }
-
-.panel {
-    max-width: 550px;
-    margin: 50px auto;
-    padding: 30px;
-    border: 2px solid #ffcf55;
-    border-radius: 25px;
-    background: #091b59;
-    box-shadow: 0 0 25px #087dff;
+.team{
+ background:#142d79;
+ border:1px solid #ffcf55;
+ border-radius:12px;
+ padding:10px;
+ margin:8px 0;
 }
-
-input {
-    width: 100%;
-    padding: 15px;
-    margin: 10px 0;
-    border-radius: 12px;
-    border: 2px solid #e8bd46;
-    font-size: 17px;
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="hero" id="home">
-    <div class="menu">
-        <button class="gold" onclick="startGame()">🏆 Ойын бастау</button>
-        <button onclick="showRules()">📖 Ойын ережесі</button>
-        <button onclick="showRanking()">🏅 Рейтинг</button>
-        <button onclick="showSettings()">⚙️ Баптаулар</button>
-    </div>
+<header>🏆 МИФ АПТАЛЫҒЫ 🏆</header>
+
+<div class="panel" id="home">
+<h2>ИНТЕЛЛЕКТУАЛДЫ САЙЫС</h2>
+<p>🔢 Математика | 💻 Информатика</p>
+<p>⚡ Физика | 🧠 Логика</p>
+<button class="gold" onclick="showRegister()">ОЙЫН БАСТАУ ➜</button>
+<button onclick="showRules()">📖 Ойын ережесі</button>
+<button onclick="showRanking()">🏅 Рейтинг</button>
 </div>
 
-<div id="screen">
-    <div class="panel" id="content"></div>
+<div class="panel hidden" id="register">
+<h2>👥 ҚАТЫСУШЫЛАР</h2>
+<input id="teachers" type="number" min="0" placeholder="Мұғалімдер саны">
+<input id="students" type="number" min="0" placeholder="Оқушылар саны">
+<input id="teamCount" type="number" min="1" placeholder="Командалар саны">
+<button class="gold" onclick="createTeams()">КОМАНДА ҚҰРУ ➜</button>
+<button onclick="goHome()">← Артқа</button>
+</div>
+
+<div class="panel hidden" id="teams">
+<h2>🎯 КОМАНДАЛАР</h2>
+<div id="teamList"></div>
+<button class="gold" onclick="beginGame()">САЙЫСТЫ БАСТАУ 🚀</button>
+</div>
+
+<div class="panel hidden" id="rules">
+<h2>📖 САЙЫС ЕРЕЖЕСІ</h2>
+<p>🔢 Математика – 15 сұрақ</p>
+<p>💻 Информатика – 15 сұрақ</p>
+<p>⚡ Физика – 15 сұрақ</p>
+<p>🧠 Логика – 15 сұрақ</p>
+<p>⏱ Әр сұраққа 60 секунд</p>
+<p>⭐ Дұрыс жауапқа 10 ұпай</p>
+<button onclick="goHome()">← Артқа</button>
+</div>
+
+<div class="panel hidden" id="game">
+<h3 id="round"></h3>
+<p id="progress"></p>
+<div class="score" id="currentTeam"></div>
+<div class="timer" id="timer">60</div>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<div id="feedback"></div>
+<button class="gold hidden" id="next" onclick="nextQuestion()">КЕЛЕСІ СҰРАҚ ➜</button>
+</div>
+
+<div class="panel hidden" id="ranking">
+<h2>🏆 КОМАНДАЛАР РЕЙТИНГІ</h2>
+<div id="rankingList"></div>
+<button onclick="goHome()">БАСТЫ БЕТ</button>
+</div>
+
+<div class="panel hidden" id="final">
+<h1>🏆 САЙЫС АЯҚТАЛДЫ!</h1>
+<div id="winners"></div>
+<button class="gold" onclick="location.reload()">ҚАЙТА БАСТАУ</button>
 </div>
 
 <script>
 
-function openScreen(html) {
-    document.getElementById("home").style.display="none";
-    document.getElementById("screen").style.display="block";
-    document.getElementById("content").innerHTML=html;
+const questions = [
+
+/* МАТЕМАТИКА – 15 */
+{c:"Математика",q:"25 + 37 нешеге тең?",a:["52","62","72","63"],k:1},
+{c:"Математика",q:"144 санының квадрат түбірі?",a:["10","11","12","14"],k:2},
+{c:"Математика",q:"3/4 бөлшегіне тең бөлшекті тап.",a:["6/8","4/6","3/8","5/8"],k:0},
+{c:"Математика",q:"7 × 8 нешеге тең?",a:["54","56","64","48"],k:1},
+{c:"Математика",q:"200 санының 15%-ы қанша?",a:["20","25","30","35"],k:2},
+{c:"Математика",q:"2,5 + 3,75 мәнін тап.",a:["5,25","6,25","6,5","5,75"],k:1},
+{c:"Математика",q:"Ең кіші жай сан?",a:["1","2","3","0"],k:1},
+{c:"Математика",q:"Тік төртбұрыштың ұзындығы 8 см, ені 5 см. Ауданы?",a:["13","26","40","45"],k:2},
+{c:"Математика",q:"x + 17 = 42. x нешеге тең?",a:["25","35","59","24"],k:0},
+{c:"Математика",q:"1 сағат 45 минут неше минут?",a:["95","100","105","115"],k:2},
+{c:"Математика",q:"Үшбұрыш бұрыштарының қосындысы?",a:["90°","180°","270°","360°"],k:1},
+{c:"Математика",q:"5² + 3² мәнін тап.",a:["25","34","64","16"],k:1},
+{c:"Математика",q:"Екі санның қатынасы 2:3, қосындысы 25. Үлкен сан?",a:["10","12","15","18"],k:2},
+{c:"Математика",q:"Тізбектің келесі мүшесін тап: 2, 6, 18, 54, ...",a:["108","162","216","72"],k:1},
+{c:"Математика",q:"Теңдеуді шеш: 3(2x − 1) = 21.",a:["3","4","5","6"],k:1},
+
+/* ИНФОРМАТИКА – 15 */
+{c:"Информатика",q:"Компьютердің миы деп нені атайды?",a:["Монитор","Процессор","Пернетақта","Тінтуір"],k:1},
+{c:"Информатика",q:"Ақпараттың ең кіші өлшем бірлігі?",a:["Байт","Бит","Килобайт","Мегабайт"],k:1},
+{c:"Информатика",q:"Пернетақта қандай құрылғы?",a:["Енгізу","Шығару","Сақтау","Желі"],k:0},
+{c:"Информатика",q:"1 байт неше биттен тұрады?",a:["4","8","16","32"],k:1},
+{c:"Информатика",q:"Ақпаратты экранға шығаратын құрылғы?",a:["Сканер","Принтер","Монитор","Микрофон"],k:2},
+{c:"Информатика",q:"Интернеттегі веб-беттерді ашатын бағдарлама?",a:["Браузер","Калькулятор","Paint","Блокнот"],k:0},
+{c:"Информатика",q:"Компьютерде мәтін теруге арналған бағдарлама?",a:["Paint","Word","Excel","PowerPoint"],k:1},
+{c:"Информатика",q:"Файлдарды сақтайтын құрылғы?",a:["Монитор","Флеш-жад","Тінтуір","Пернетақта"],k:1},
+{c:"Информатика",q:"Алгоритм дегеніміз не?",a:["Сурет","Әрекеттер тізбегі","Музыка","Құрылғы"],k:1},
+{c:"Информатика",q:"Компьютерлік вирустардан қорғайтын бағдарлама?",a:["Антивирус","Браузер","Ойын","Архиватор"],k:0},
+{c:"Информатика",q:"Ондық санау жүйесінде 10 саны екілік жүйеде қалай жазылады?",a:["1000","1010","1100","1110"],k:1},
+{c:"Информатика",q:"Екілік жүйедегі 101 саны ондық жүйеде нешеге тең?",a:["4","5","6","7"],k:3},
+{c:"Информатика",q:"1 Кбайтты 1024 байт деп алсақ, 3 Кбайт неше байт?",a:["1024","2048","3072","4096"],k:2},
+{c:"Информатика",q:"Логикалық AND амалының нәтижесі 1 болуы үшін?",a:["Екеуі де 0","Кемінде бірі 1","Екеуі де 1","Әрқашан 1"],k:2},
+{c:"Информатика",q:"Алгоритмде шартқа байланысты әрекетті таңдау құрылымы?",a:["Сызықтық","Тармақталу","Қайталау","Сақтау"],k:1},
+
+/* ФИЗИКА – 15 */
+{c:"Физика",q:"Күштің өлшем бірлігі?",a:["Метр","Ньютон","Секунд","Килограмм"],k:1},
+{c:"Физика",q:"Жылдамдықты есептеу формуласы?",a:["v=s/t","s=v/t","t=s×v","v=s×t"],k:0},
+{c:"Физика",q:"Судың қайнау температурасы қалыпты қысымда?",a:["0°C","50°C","100°C","150°C"],k:2},
+{c:"Физика",q:"Массаның өлшем бірлігі?",a:["Килограмм","Метр","Ньютон","Паскаль"],k:0},
+{c:"Физика",q:"Жарықтың таралу жылдамдығы шамамен?",a:["300 км/с","300 000 км/с","30 км/с","3000 км/с"],k:1},
+{c:"Физика",q:"Уақыттың негізгі өлшем бірлігі?",a:["Метр","Секунд","Килограмм","Ньютон"],k:1},
+{c:"Физика",q:"Дененің қозғалысын өзгертетін физикалық шама?",a:["Күш","Көлем","Температура","Түс"],k:0},
+{c:"Физика",q:"Электр тогының өлшем бірлігі?",a:["Вольт","Ампер","Ом","Ватт"],k:1},
+{c:"Физика",q:"Температураны өлшейтін құрал?",a:["Динамометр","Термометр","Барометр","Амперметр"],k:1},
+{c:"Физика",q:"Жер денелерді қандай күшпен тартады?",a:["Үйкеліс","Ауырлық күші","Серпімділік","Архимед күші"],k:1},
+{c:"Физика",q:"Дене 100 м жолды 20 секундта жүрді. Жылдамдығы?",a:["2 м/с","4 м/с","5 м/с","10 м/с"],k:2},
+{c:"Физика",q:"Массасы 2 кг дененің ауырлық күші (g≈10 Н/кг)?",a:["2 Н","10 Н","20 Н","200 Н"],k:2},
+{c:"Физика",q:"Кедергісі 4 Ом, ток күші 2 А. Кернеу қанша?",a:["2 В","4 В","6 В","8 В"],k:3},
+{c:"Физика",q:"Массасы 200 г, көлемі 100 см³ дененің тығыздығы?",a:["0,5 г/см³","1 г/см³","2 г/см³","20 г/см³"],k:2},
+{c:"Физика",q:"Дене 10 м/с жылдамдықпен 5 секунд қозғалды. Жүрген жолы?",a:["2 м","15 м","50 м","100 м"],k:2},
+
+/* ЛОГИКА – 15 */
+{c:"Логика",q:"Бір аптада неше күн бар?",a:["5","6","7","8"],k:2},
+{c:"Логика",q:"Қатарды жалғастыр: 2, 4, 6, 8, ...",a:["9","10","11","12"],k:1},
+{c:"Логика",q:"Үш мысық үш тышқанды үш минутта ұстайды. Бір мысық бір тышқанды неше минутта ұстайды?",a:["1","2","3","9"],k:2},
+{c:"Логика",q:"Бір килограмм мақта ауыр ма, әлде бір килограмм темір ме?",a:["Мақта","Темір","Екеуі тең","Анықтау мүмкін емес"],k:2},
+{c:"Логика",q:"Жылдың неше айында 28 күн бар?",a:["1","2","6","12"],k:3},
+{c:"Логика",q:"Қатарды жалғастыр: 1, 4, 9, 16, ...",a:["20","24","25","36"],k:2},
+{c:"Логика",q:"Әкесі 40 жаста, баласы 10 жаста. Неше жылдан кейін әкесі баласынан 2 есе үлкен болады?",a:["10","15","20","25"],k:2},
+{c:"Логика",q:"Екі әке мен екі бала үш алма алды. Әрқайсысына бір алмадан тиді. Бұл қалай?",a:["Бір алма қалды","Үш адам болды","Төрт адам болды","Мүмкін емес"],k:1},
+{c:"Логика",q:"Сағат 3:00 кезінде тілдердің арасындағы бұрыш?",a:["45°","60°","90°","180°"],k:2},
+{c:"Логика",q:"Қатарды жалғастыр: 1, 1, 2, 3, 5, 8, ...",a:["10","11","12","13"],k:3},
+{c:"Логика",q:"Бөлмеде 4 бұрыш бар. Әр бұрышта бір мысық отыр. Барлығы неше мысық?",a:["2","3","4","8"],k:2},
+{c:"Логика",q:"5 машина 5 минутта 5 зат жасайды. 100 машина 100 затты неше минутта жасайды?",a:["5","20","100","500"],k:0},
+{c:"Логика",q:"Қатарды жалғастыр: 3, 6, 12, 24, ...",a:["36","42","48","54"],k:2},
+{c:"Логика",q:"Бүгін сәрсенбі болса, 100 күннен кейін аптаның қай күні болады?",a:["Дүйсенбі","Сейсенбі","Бейсенбі","Жұма"],k:2},
+{c:"Логика",q:"Үш санның қосындысы 30. Бірінші сан екіншісінен 2 есе үлкен, үшінші сан екіншісінен 5-ке артық. Үлкен санды тап.",a:["10","12","15","16"],k:2}
+
+];
+
+let teams=[];
+let index=0;
+let timer;
+let time=60;
+let answered=false;
+
+function hideAll(){
+ document.querySelectorAll(".panel").forEach(x=>x.classList.add("hidden"));
 }
 
-function startGame() {
-    openScreen(`
-    <h1>🏆 ҚАТЫСУШЫЛАРДЫ ТІРКЕУ</h1>
-    <input id="teachers" type="number" min="0" placeholder="Мұғалімдер саны">
-    <input id="students" type="number" min="0" placeholder="Оқушылар саны">
-    <input id="teams" type="number" min="1" placeholder="Командалар саны">
-    <button class="gold" onclick="createTeams()">Команда құру ➜</button>
-    <button onclick="goHome()">← Басты бет</button>
-    `);
+function goHome(){
+ hideAll();
+ document.getElementById("home").classList.remove("hidden");
 }
 
-function createTeams() {
-    let t=Number(document.getElementById("teachers").value);
-    let s=Number(document.getElementById("students").value);
-    let n=Number(document.getElementById("teams").value);
-
-    if(t<0 || s<0 || n<1 || !Number.isInteger(t) || !Number.isInteger(s) || !Number.isInteger(n) || t+s===0) {
-        alert("Қатысушылар мен командалар санын дұрыс енгізіңіз!");
-        return;
-    }
-
-    openScreen(`
-    <h1>🎯 КОМАНДАЛАР</h1>
-    <h2>Қатысушылар: ${t+s}</h2>
-    <h3>Мұғалімдер: ${t} | Оқушылар: ${s}</h3>
-    <h2>Командалар саны: ${n}</h2>
-    <p>Келесі қадамда командалардың атауын енгізіп, қатысушыларды бөлеміз.</p>
-    <button class="gold" onclick="alert('Келесі кезең әзірленуде')">Жалғастыру ➜</button>
-    <button onclick="goHome()">Басты бет</button>
-    `);
+function showRegister(){
+ hideAll();
+ document.getElementById("register").classList.remove("hidden");
 }
 
-function showRules() {
-    openScreen(`
-    <h1>📖 САЙЫС ЕРЕЖЕСІ</h1>
-    <h3>4 кезең | 60 сұрақ</h3>
-    <p>🔢 Математика – 15 сұрақ</p>
-    <p>💻 Информатика – 15 сұрақ</p>
-    <p>⚡ Физика – 15 сұрақ</p>
-    <p>🧠 Логика – 15 сұрақ</p>
-    <p>⏱ Әр сұраққа 60 секунд</p>
-    <p>⭐ Дұрыс жауапқа 10 ұпай</p>
-    <button onclick="goHome()">← Артқа</button>
-    `);
+function showRules(){
+ hideAll();
+ document.getElementById("rules").classList.remove("hidden");
 }
 
-function showRanking() {
-    openScreen(`
-    <h1>🏆 РЕЙТИНГ</h1>
-    <p>Ойын басталған соң командалардың ұпайлары осында көрсетіледі.</p>
-    <button onclick="goHome()">← Артқа</button>
-    `);
+function showRanking(){
+ hideAll();
+ document.getElementById("ranking").classList.remove("hidden");
+ updateRanking();
 }
 
-function showSettings() {
-    openScreen(`
-    <h1>⚙️ БАПТАУЛАР</h1>
-    <p>МИФ АПТАЛЫҒЫ</p>
-    <p>4 кезең | 60 сұрақ | 60 секунд</p>
-    <button onclick="goHome()">← Артқа</button>
-    `);
+function createTeams(){
+ let t=Number(document.getElementById("teachers").value);
+ let s=Number(document.getElementById("students").value);
+ let n=Number(document.getElementById("teamCount").value);
+
+ if(!Number.isInteger(t)||!Number.isInteger(s)||!Number.isInteger(n)||t<0||s<0||n<1||t+s===0||n>t+s){
+  alert("Қатысушылар мен командалар санын дұрыс енгізіңіз!");
+  return;
+ }
+
+ let people=[];
+ for(let i=1;i<=t;i++)people.push("Мұғалім "+i);
+ for(let i=1;i<=s;i++)people.push("Оқушы "+i);
+
+ people.sort(()=>Math.random()-.5);
+
+ teams=Array.from({length:n},(_,i)=>({
+  name:"Команда "+(i+1),
+  members:[],
+  score:0
+ }));
+
+ people.forEach((p,i)=>teams[i%n].members.push(p));
+
+ let html="";
+ teams.forEach(team=>{
+  html+=`<div class="team"><h3>${team.name}</h3>${team.members.join(", ")}</div>`;
+ });
+
+ document.getElementById("teamList").innerHTML=html;
+ hideAll();
+ document.getElementById("teams").classList.remove("hidden");
 }
 
-function goHome() {
-    document.getElementById("screen").style.display="none";
-    document.getElementById("home").style.display="flex";
+function beginGame(){
+ index=0;
+ teams.forEach(t=>t.score=0);
+ hideAll();
+ document.getElementById("game").classList.remove("hidden");
+ loadQuestion();
+}
+
+function loadQuestion(){
+ if(index>=questions.length){
+  finishGame();
+  return;
+ }
+
+ answered=false;
+ time=60;
+ let q=questions[index];
+ let team=teams[index%teams.length];
+
+ document.getElementById("round").textContent="КЕЗЕҢ: "+q.c.toUpperCase();
+ document.getElementById("progress").textContent="Сұрақ "+(index+1)+" / 60";
+ document.getElementById("currentTeam").textContent="🎯 Жауап беретін команда: "+team.name;
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("feedback").textContent="";
+ document.getElementById("next").classList.add("hidden");
+
+ let html="";
+ q.a.forEach((a,i)=>{
+  html+=`<button class="option" onclick="checkAnswer(${i},this)">${String.fromCharCode(65+i)}. ${a}</button>`;
+ });
+ document.getElementById("answers").innerHTML=html;
+
+ document.getElementById("timer").textContent=time;
+ clearInterval(timer);
+
+ timer=setInterval(()=>{
+  time--;
+  document.getElementById("timer").textContent=time;
+  if(time<=0){
+   clearInterval(timer);
+   if(!answered)timeOut();
+  }
+ },1000);
+}
+
+function checkAnswer(choice,button){
+ if(answered)return;
+ answered=true;
+ clearInterval(timer);
+
+ let q=questions[index];
+ let team=teams[index%teams.length];
+ let buttons=document.querySelectorAll(".option");
+
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.k)b.classList.add("correct");
+ });
+
+ if(choice===q.k){
+  team.score+=10;
+  document.getElementById("feedback").innerHTML="✅ ДҰРЫС! +10 ҰПАЙ";
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("feedback").innerHTML="❌ ҚАТЕ! Дұрыс жауап: "+q.a[q.k];
+ }
+
+ document.getElementById("next").classList.remove("hidden");
+}
+
+function timeOut(){
+ answered=true;
+ let q=questions[index];
+ document.querySelectorAll(".option").forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.k)b.classList.add("correct");
+ });
+ document.getElementById("feedback").innerHTML="⏰ УАҚЫТ БІТТІ! Дұрыс жауап: "+q.a[q.k];
+ document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion(){
+ index++;
+ loadQuestion();
+}
+
+function updateRanking(){
+ let sorted=[...teams].sort((a,b)=>b.score-a.score);
+ document.getElementById("rankingList").innerHTML=
+ sorted.map((t,i)=>`<div class="team">${i+1}. ${t.name} — ⭐ ${t.score} ұпай</div>`).join("");
+}
+
+function finishGame(){
+ clearInterval(timer);
+ hideAll();
+ document.getElementById("final").classList.remove("hidden");
+
+ let sorted=[...teams].sort((a,b)=>b.score-a.score);
+ let medals=["🥇","🥈","🥉"];
+
+ document.getElementById("winners").innerHTML=
+ sorted.map((t,i)=>`
+ <div class="team">
+ <h2>${medals[i]||"🏅"} ${i+1}-орын</h2>
+ <h3>${t.name}</h3>
+ <h2>⭐ ${t.score} ұпай</h2>
+ </div>`).join("");
 }
 
 </script>
