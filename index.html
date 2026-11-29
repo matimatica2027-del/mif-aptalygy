@@ -270,9 +270,7 @@ function createTeams(){
   score:0
  }));
 
- people.forEach((p,i)=>teams[i%n].members.push(p));
-
- let html="";
+ people.forEach((p,i)=>teams[i%n].members.push(let html="";
  teams.forEach(team=>{
   html+=`<div class="team"><h3>${team.name}</h3>${team.members.join(", ")}</div>`;
  });
@@ -281,7 +279,11 @@ function createTeams(){
  hideAll();
  document.getElementById("teams").classList.remove("hidden");
 }
-
+function renameTeam(i,name){
+  if(name.trim()!==""){
+    teams[i].name=name.trim();
+  }
+}
 function beginGame(){
  index=0;
  teams.forEach(t=>t.score=0);
