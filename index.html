@@ -1,1 +1,189 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МИФ апталығы</title>
 
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #020b35;
+    color: white;
+    min-height: 100vh;
+}
+
+.hero {
+    min-height: 100vh;
+    background:
+    linear-gradient(rgba(0,10,45,.15),rgba(0,5,35,.65)),
+    url("1D017C86-506B-44DB-8AE7-E63C5B46C4B4.png") center center / cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.menu {
+    width: min(100%, 440px);
+    display: grid;
+    gap: 14px;
+}
+
+button {
+    padding: 17px;
+    border-radius: 35px;
+    border: 2px solid #ffcf55;
+    background: linear-gradient(90deg,#071c66,#123ca3);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px #168bff;
+    transition: .25s;
+}
+
+button:hover {
+    transform: scale(1.04);
+    background: linear-gradient(90deg,#b87900,#ffd45b);
+    color: #071c66;
+}
+
+.gold {
+    background: linear-gradient(90deg,#e9a900,#ffe58a);
+    color: #06154d;
+}
+
+#screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #020b35;
+    padding: 25px;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.panel {
+    max-width: 550px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 2px solid #ffcf55;
+    border-radius: 25px;
+    background: #091b59;
+    box-shadow: 0 0 25px #087dff;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 2px solid #e8bd46;
+    font-size: 17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero" id="home">
+    <div class="menu">
+        <button class="gold" onclick="startGame()">🏆 Ойын бастау</button>
+        <button onclick="showRules()">📖 Ойын ережесі</button>
+        <button onclick="showRanking()">🏅 Рейтинг</button>
+        <button onclick="showSettings()">⚙️ Баптаулар</button>
+    </div>
+</div>
+
+<div id="screen">
+    <div class="panel" id="content"></div>
+</div>
+
+<script>
+
+function openScreen(html) {
+    document.getElementById("home").style.display="none";
+    document.getElementById("screen").style.display="block";
+    document.getElementById("content").innerHTML=html;
+}
+
+function startGame() {
+    openScreen(`
+    <h1>🏆 ҚАТЫСУШЫЛАРДЫ ТІРКЕУ</h1>
+    <input id="teachers" type="number" min="0" placeholder="Мұғалімдер саны">
+    <input id="students" type="number" min="0" placeholder="Оқушылар саны">
+    <input id="teams" type="number" min="1" placeholder="Командалар саны">
+    <button class="gold" onclick="createTeams()">Команда құру ➜</button>
+    <button onclick="goHome()">← Басты бет</button>
+    `);
+}
+
+function createTeams() {
+    let t=Number(document.getElementById("teachers").value);
+    let s=Number(document.getElementById("students").value);
+    let n=Number(document.getElementById("teams").value);
+
+    if(t<0 || s<0 || n<1 || !Number.isInteger(t) || !Number.isInteger(s) || !Number.isInteger(n) || t+s===0) {
+        alert("Қатысушылар мен командалар санын дұрыс енгізіңіз!");
+        return;
+    }
+
+    openScreen(`
+    <h1>🎯 КОМАНДАЛАР</h1>
+    <h2>Қатысушылар: ${t+s}</h2>
+    <h3>Мұғалімдер: ${t} | Оқушылар: ${s}</h3>
+    <h2>Командалар саны: ${n}</h2>
+    <p>Келесі қадамда командалардың атауын енгізіп, қатысушыларды бөлеміз.</p>
+    <button class="gold" onclick="alert('Келесі кезең әзірленуде')">Жалғастыру ➜</button>
+    <button onclick="goHome()">Басты бет</button>
+    `);
+}
+
+function showRules() {
+    openScreen(`
+    <h1>📖 САЙЫС ЕРЕЖЕСІ</h1>
+    <h3>4 кезең | 60 сұрақ</h3>
+    <p>🔢 Математика – 15 сұрақ</p>
+    <p>💻 Информатика – 15 сұрақ</p>
+    <p>⚡ Физика – 15 сұрақ</p>
+    <p>🧠 Логика – 15 сұрақ</p>
+    <p>⏱ Әр сұраққа 60 секунд</p>
+    <p>⭐ Дұрыс жауапқа 10 ұпай</p>
+    <button onclick="goHome()">← Артқа</button>
+    `);
+}
+
+function showRanking() {
+    openScreen(`
+    <h1>🏆 РЕЙТИНГ</h1>
+    <p>Ойын басталған соң командалардың ұпайлары осында көрсетіледі.</p>
+    <button onclick="goHome()">← Артқа</button>
+    `);
+}
+
+function showSettings() {
+    openScreen(`
+    <h1>⚙️ БАПТАУЛАР</h1>
+    <p>МИФ АПТАЛЫҒЫ</p>
+    <p>4 кезең | 60 сұрақ | 60 секунд</p>
+    <button onclick="goHome()">← Артқа</button>
+    `);
+}
+
+function goHome() {
+    document.getElementById("screen").style.display="none";
+    document.getElementById("home").style.display="flex";
+}
+
+</script>
+</body>
+</html>
